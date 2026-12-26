@@ -1,0 +1,20 @@
+[package]
+name = "savant-lock"
+description = "Encrypting the Savant drive with a key you control: an AES-256 encrypted disk image (macOS), unlocked from the keychain."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+savant-core.workspace = true
+savant-sync.workspace = true
+rand.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

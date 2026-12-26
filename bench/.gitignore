@@ -1,0 +1,5 @@
+data/
+runs/
+__pycache__/
+# Questions about your own drive, with real answers: never commit these.
+ask/cases.yaml

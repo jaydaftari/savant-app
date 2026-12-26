@@ -1,0 +1,34 @@
+[package]
+name = "savant-cli"
+description = "The `savant` command: set up a vault, import data, search it, and run the MCP server."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "savant"
+path = "src/main.rs"
+
+[dependencies]
+savant-ask.workspace = true
+savant-core.workspace = true
+savant-lock.workspace = true
+savant-mcp.workspace = true
+savant-sync.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,109 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/desktop/src-tauri"]
+# The desktop app needs its web UI built first (npm run tauri build), so plain `cargo` commands skip it.
+default-members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "UNLICENSED"
+publish = false
+
+[workspace.dependencies]
+savant-apple = { path = "crates/savant-apple" }
+savant-ask = { path = "crates/savant-ask" }
+savant-embed = { path = "crates/savant-embed" }
+savant-core = { path = "crates/savant-core" }
+savant-lock = { path = "crates/savant-lock" }
+savant-mcp = { path = "crates/savant-mcp" }
+savant-sync = { path = "crates/savant-sync" }
+
+anyhow = "1.0.104"
+base64 = "0.23.1"
+block2 = "0.6.2"
+bytes = "1.12.1"
+calamine = { version = "0.36.1", default-features = false }
+cfb = "0.14.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4.6.7", features = ["derive", "env"] }
+csv = "1.4.0"
+dirs = "7.0.0"
+encoding_rs = "0.8.42"
+filetime = "0.2.29"
+futures = "0.3.34"
+globset = "0.4.20"
+# Telegram (MTProto) for live sync. No default features: sessions live in the keychain, not SQLite.
+grammers-client = { version = "0.10.0", default-features = false }
+grammers-session = { version = "0.10.0", default-features = false }
+http = "1.5.0"
+http-body-util = "0.1.5"
+hyper = { version = "1.11.1", features = ["server", "http1"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+grep-matcher = "0.1.9"
+grep-regex = "0.1.14"
+grep-searcher = "0.1.17"
+html2text = "0.17.1"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp", "tiff"] }
+ignore = "0.4.33"
+kamadak-exif = "0.6.2"
+keyring = "4.2.0"
+mail-parser = "0.11.9"
+objc2 = "0.6.4"
+objc2-av-foundation = "0.3.2"
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-image-io = "0.3.2"
+objc2-speech = "0.3.2"
+objc2-vision = "0.3.2"
+ort = "2.0.0-rc.14"
+ngrok = { version = "0.19.0", default-features = false, features = ["ring"] }
+pdf-extract = "0.12.1"
+plist = "1.10.1"
+quick-xml = "0.42.0"
+rand = "0.10.3"
+ring = "0.17.14"
+regex = "1.13.1"
+rsa = { version = "0.9.10", default-features = false, features = ["std", "u64_digit"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "form", "query", "native-tls", "charset"] }
+rmcp = { version = "3.5.0", features = ["server", "transport-io", "macros", "transport-streamable-http-server"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+schemars = "1.2.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.11.0"
+thiserror = "2.0.21"
+tokenizers = { version = "0.22.2", default-features = false, features = ["fancy-regex"] }
+clipboard-rs = "0.3.5"
+trash = { version = "5.2.9", default-features = false, features = ["coinit_apartmentthreaded"] }
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "io-std", "net", "time"] }
+tower-service = "0.3.3"
+toml = "1.1.6"
+unicode-normalization = "0.1.25"
+url = "2.5.8"
+xattr = "1.6.1"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
+
+tauri = "2.12.1"
+tauri-build = "2.7.1"
+tauri-plugin-clipboard-manager = "2.4.1"
+tauri-plugin-dialog = "2.8.1"
+tauri-plugin-opener = "2.7.0"
+
+tempfile = "3.27.0"
+wiremock = "0.6.5"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"

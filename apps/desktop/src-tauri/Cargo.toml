@@ -1,0 +1,38 @@
+[package]
+name = "savant-desktop"
+description = "The Savant desktop app: your drive, search and AI access in one window."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "savant-desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+savant-apple.workspace = true
+savant-ask.workspace = true
+savant-core.workspace = true
+savant-lock.workspace = true
+savant-mcp.workspace = true
+savant-sync.workspace = true
+chrono.workspace = true
+anyhow.workspace = true
+dirs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clipboard-rs.workspace = true
+toml.workspace = true
+tauri.workspace = true
+tauri-plugin-clipboard-manager.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true
